@@ -1,0 +1,28 @@
+// Live Search Filtering
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.glass-card');
+
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase();
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(query) ? 'block' : 'none';
+  });
+});
+
+// Category Filters
+const filters = document.querySelectorAll('#categoryFilters li');
+filters.forEach(filter => {
+  filter.addEventListener('click', () => {
+    const category = filter.dataset.category;
+    cards.forEach(card => {
+      card.style.display = category === 'all' || card.dataset.category === category ? 'block' : 'none';
+    });
+  });
+});
+
+// Mouse Reactive Lighting
+document.addEventListener('mousemove', e => {
+  const x = e.clientX / window.innerWidth;
+  const y = e.clientY / window.innerHeight;
+  document.body.style.background = `radial-gradient(circle at ${
