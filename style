@@ -1,0 +1,142 @@
+/* Global */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(ellipse at top, #0a0f1c, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Aurora Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(120deg, rgba(0,255,200,0.2), rgba(255,0,150,0.2));
+  animation: aurora 10s infinite alternate;
+  z-index: -1;
+}
+@keyframes aurora {
+  0% { filter: blur(60px) hue-rotate(0deg); }
+  100% { filter: blur(80px) hue-rotate(90deg); }
+}
+
+/* Glass Panels */
+.glass-nav, .glass-card, .glass-sidebar, .glass-widget, .glass-footer {
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.05);
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Navigation */
+.glass-nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: #0ff; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.glow-btn {
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #0ff, #f0f);
+  color: #000;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.glow-btn:hover { transform: scale(1.05); }
+
+/* Sidebar */
+.glass-sidebar {
+  position: fixed;
+  left: 1rem;
+  top: 6rem;
+  padding: 1rem;
+}
+.glass-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.glass-sidebar li {
+  cursor: pointer;
+  margin: 0.5rem 0;
+  transition: color 0.3s;
+}
+.glass-sidebar li:hover { color: #0ff; }
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 4rem;
+}
+.glass-card img {
+  width: 100%;
+  border-radius: 20px;
+}
+.glass-card {
+  padding: 1rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.glass-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,255,200,0.3);
+}
+
+/* Widgets */
+.widgets {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}
+.glass-widget {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Login/Profile */
+.login-profile {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+.login-profile input {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.8rem;
+  border-radius: 20px;
+  border: none;
+}
+
+/* Footer */
+.glass-footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+}
